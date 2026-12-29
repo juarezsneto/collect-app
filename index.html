@@ -41,9 +41,9 @@ h1,h2,p{margin:0}
 .card{--s:94cqmin;position:absolute;width:calc(var(--s)*var(--w));height:calc(var(--s)*var(--h));border-radius:9px;overflow:hidden;box-shadow:0 0 0 1px #1d121822,0 3px 9px #1d12182e;background:#fff}
 .many .card{--s:80cqmin}
 .card svg,.card img,.th svg,.th img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
-.quote{height:100%;overflow:hidden;background:#93a5ff;color:#10142e;padding:7%;font-weight:500;line-height:1.26;white-space:pre-line;overflow-wrap:anywhere;scrollbar-width:none;font-size:clamp(var(--min,10px),calc(var(--s,60px)*var(--k)),var(--max,15px))}
+.quote{height:100%;overflow:hidden;background:var(--q,#93a5ff);color:#10142e;padding:7%;font-weight:500;line-height:1.26;white-space:pre-line;overflow-wrap:anywhere;scrollbar-width:none;font-size:clamp(var(--min,10px),calc(var(--s,60px)*var(--k)),var(--max,15px))}
 .quote.cut{-webkit-mask-image:linear-gradient(#000 calc(100% - 2.6em),#0000);mask-image:linear-gradient(#000 calc(100% - 2.6em),#0000)}
-.card:has(>.quote),.th:has(>.quote){background:#93a5ff}.col{--min:8px;--max:11px}.th{--min:8px;--max:9px}.slot{--min:14px;--max:24px}
+.card:has(>.quote),.th:has(>.quote){background:var(--q,#93a5ff)}.col{--min:8px;--max:11px}.th{--min:8px;--max:9px}.slot{--min:14px;--max:24px}
 .fname{height:100%;display:grid;place-items:center;text-align:center;padding:8px;font-size:13px;font-weight:600;color:#1d1218;overflow-wrap:anywhere;overflow:hidden}
 
 /* blank area */
@@ -121,6 +121,16 @@ h1,h2,p{margin:0}
 .view>.loose{flex:1 1 0}
 .nil{position:relative;text-align:center;max-width:22ch;font-size:19px;font-weight:600;line-height:1.25}.view.here .nil{color:#25101a}
 
+/* captions, and the colors of text cards */
+.cell{align-self:start}.cell.titled{aspect-ratio:auto}.cell.titled>.open{height:auto}.cell.titled .heap{height:auto;aspect-ratio:4/5}
+.cell>p{margin:6px 0 0;font-size:13px;line-height:1.25;font-weight:600;text-align:center;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;pointer-events:none}
+.cap{display:block;width:100%;height:44px;max-height:92px;border:0;border-radius:14px;background:#38242f;color:inherit;font:inherit;font-size:16px;line-height:20px;padding:12px 14px;resize:none;text-align:center;overflow-y:auto;scrollbar-width:none}
+.cap::placeholder{color:#d9bccb}.who b+.cap{margin-top:6px}
+.meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 16px}.meta .cap{flex:1 1 240px;width:auto}
+.hues{display:flex;flex:none}.hues button{width:44px;height:44px;display:grid;place-items:center;border-radius:50%}.hues button::before{content:"";width:28px;height:28px;border-radius:50%;background:var(--q)}.hues [aria-checked=true]::before{box-shadow:0 0 0 3px #1c1018,0 0 0 6px #ffe9f1}
+@media(max-width:350px){.hues button{width:40px}}
+@media(min-width:560px){.view.see>.meta{max-width:760px}}
+
 /* a link: a thumbnail drawn from the site's name, with the page's title below */
 .card:has(>.site),.th:has(>.site){background:#fff}
 .site{height:100%;display:flex;flex-direction:column;container-type:size;background:#fff;color:#1d1218;text-align:left}
@@ -142,11 +152,11 @@ a.visit{position:absolute;left:50%;bottom:-24px;transform:translateX(-50%);z-ind
 .view.see>.pic{flex:1 1 0;min-height:0;max-width:none;position:relative;overflow:hidden;border-radius:14px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:zoom-in}
 .pic.in{cursor:grab}.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform-origin:0 0;pointer-events:none}
 .pic p{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-weight:600;overflow-wrap:anywhere;padding:20px}
-.view.see>.doc{flex:1 1 0;min-height:0;max-width:760px;overflow-y:auto;border-radius:16px;background:#93a5ff;color:#10142e;--act:#10142e;padding:22px 20px 32px;font-size:17px;line-height:1.5;overflow-wrap:anywhere;touch-action:pan-y;cursor:text}
+.view.see>.doc{flex:1 1 0;min-height:0;max-width:760px;overflow-y:auto;border-radius:16px;background:var(--q,#93a5ff);color:#10142e;--act:#10142e;padding:22px 20px 32px;font-size:17px;line-height:1.5;overflow-wrap:anywhere;touch-action:pan-y;cursor:text}
 .view.see>textarea.doc{border:0;resize:none;display:block;padding-bottom:45vh;touch-action:auto;font-family:inherit;outline-offset:-3px}
 .doc>*+*,.doc li>p+*{margin-top:.75em}.doc h3,.doc h4,.doc h5{margin:0;line-height:1.2;letter-spacing:-.015em}.doc h3{font-size:26px}.doc h4{font-size:21px}.doc h5{font-size:18px}.doc>*+h3,.doc>*+h4,.doc>*+h5{margin-top:1.1em}
 .doc ul,.doc ol{margin-bottom:0;padding-left:1.4em}.doc>ul:first-child,.doc>ol:first-child,.doc li>ul,.doc li>ol{margin-top:0}.doc li+li{margin-top:.25em}.doc li.task{list-style:none;margin-left:-1.4em;display:grid;grid-template-columns:34px minmax(0,1fr)}.doc li.task>:not(.box){grid-column:2}
-.box{width:34px;min-height:30px;display:grid;place-items:center start}.box::before{content:"";width:20px;height:20px;border-radius:6px;border:2px solid #10142e}.box[aria-checked=true]::before{background:linear-gradient(#93a5ff,#93a5ff) center/8px 8px no-repeat #10142e}
+.box{width:34px;min-height:30px;display:grid;place-items:center start}.box::before{content:"";width:20px;height:20px;border-radius:6px;border:2px solid #10142e}.box[aria-checked=true]::before{background:linear-gradient(var(--q,#93a5ff),var(--q,#93a5ff)) center/8px 8px no-repeat #10142e}
 .doc blockquote{margin-inline:0;margin-bottom:0;padding:10px 14px;border-radius:10px;background:#ffffff38}
 .doc code{font:.88em ui-monospace,Menlo,monospace;background:#ffffff45;border-radius:5px;padding:.1em .3em}.doc pre{margin-bottom:0;padding:12px 14px;border-radius:10px;background:#10142e;color:#e6eaff;overflow-x:auto;line-height:1.4}.doc pre code{background:none;padding:0;overflow-wrap:normal}
 .doc a{color:inherit;font-weight:600}.doc hr{border:0;border-top:2px solid #10142e40}.doc .tbl{overflow-x:auto}.doc table{border-collapse:collapse;font-size:15px}.doc th,.doc td{text-align:left;padding:6px 12px 6px 0;border-bottom:1.5px solid #10142e40;vertical-align:top;overflow-wrap:normal}
@@ -212,7 +222,7 @@ dialog::backdrop{background:#0b0508a6}dialog form{display:grid;gap:12px}dialog h
 @media(min-width:560px) and (max-height:480px){
  .grid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:26px 18px}
  .veil.up{padding-top:12px}.view:not(.flat){row-gap:6px;padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:max(10px,env(safe-area-inset-bottom))}.view>.fan{height:calc(100dvh - 20px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important}.th{width:46px;height:46px}.view .fire{min-height:52px}.view:not(.flat) .note{display:none}.view.flat .note{margin:0}.more{gap:8px}.more .alt{padding:0 6px;font-size:15px}
- .view>.strip{flex-wrap:nowrap;justify-content:start;overflow:auto hidden;max-height:none}.strip button{touch-action:pan-x}
+ .view:not(.flat)>.strip{flex-wrap:nowrap;justify-content:start;overflow:auto hidden;max-height:none;max-width:100%;justify-self:stretch}.strip button{touch-action:pan-x}
 }
 /* a longer text in front takes the room it can get */
 .fan .slot:has(>.card>.read.long){--s:min(78cqw,94cqh,640px)}
@@ -304,7 +314,12 @@ const globe='<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="5
 const site=x=>{const w=web(x);return `<div class="site" style="--c:${w.c[0]};--on:${w.c[1]};--n:${w.site.length}"><div>${globe}<b>${esc(w.site)}</b><em>${esc(up(w.site.charAt(0)))}</em></div><p>${esc(w.title)}</p><i>${esc(w.sub)}</i></div>`};
 const visit=(x,c)=>x.k==='link'&&web(x).u?`<a class="${c}" href="${esc(web(x).u)}" target="_blank" rel="noopener noreferrer" draggable="false" aria-label="Visit ${esc(web(x).host)}">Visit</a>`:'';
 const art=(x,i,whole)=>x.k==='link'?site(x):media[i]?`<img src="${media[i]}" alt="" draggable="false">`:x.a?`<svg viewBox="0 0 ${R[x.a].join(' ')}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#${x.a}"/></svg>`:x.k==='text'?`<div class="quote ${whole?'read':''} ${ratio(x)[0]<5?'long':''}" style="--k:${fit(x.t)}">${esc(whole?x.t:x.t.slice(0,3000))}</div>`:`<div class="fname">${esc(x.t)}</div>`;
-const size=x=>{const[w,h]=ratio(x),m=Math.max(w,h);return `--w:${w/m};--h:${h/m}`};
+/* Text cards take the color used least so far, so neighbours differ. The color's name is saved with the card as h, its caption as c. */
+const HUE={blue:'#93a5ff',yellow:'#ffd35c',green:'#86dcae',coral:'#ff9d80',orchid:'#eba6ee',sky:'#7fd3ee',sand:'#eadcc8'};
+const tint=x=>x.k==='text'?`--q:${HUE[x.h]||HUE.blue}`:'';
+function paint(x,near){if(x.k!=='text'||HUE[x.h])return x;const n={},add=(l,by)=>{for(const i of l){const h=S.I[i]?.k==='text'&&S.I[i].h;if(h)n[h]=(n[h]||0)+by}};
+ add(used(S),1);if(near)add(near.items,1e3);x.h=Object.keys(HUE).reduce((a,b)=>(n[b]||0)<(n[a]||0)?b:a);return x}
+const size=x=>{const[w,h]=ratio(x),m=Math.max(w,h);return `--w:${w/m};--h:${h/m};${tint(x)}`};
 const TILT=[[0,-1.5],[14,9],[-14,-10]];
 const heap=l=>`<span class="heap ${l.length>1?'many':''}">${l.slice(0,3).map(([x,i],k)=>`<span class="card" style="${size(x)};z-index:${3-k};transform:${l.length>1?`translateX(${TILT[k][0]}cqw) rotate(${TILT[k][1]}deg)`:'none'}">${art(x,i)}</span>`).reverse().join('')}</span>`;
 const of=l=>l.map(i=>[S.I[i],i]);
@@ -312,10 +327,12 @@ const count=n=>`${n} ${n===1?'item':'items'}`;
 const box=id=>S.G.find(g=>g.id===id)||S.C.find(c=>c.id===id);
 const isC=b=>b&&'n' in b;
 
+/* a home card is centered in a 4 by 5 space: the free part below it, so that a caption can move up to the card */
+const under=x=>{const[w,h]=ratio(x);return Math.max(0,(1.25-Math.min(h/w,1.2,1.18*Math.min(1,h/w)))*50).toFixed(1)};
 function area(){
  const bad=trouble();
  $('area').classList.toggle('none',!S.G.length);
- $('area').innerHTML=(bad?`<div class="bad" role="alert"><p>${bad}</p>${loaded?'<button data-do="retry">Try again</button>':''}</div>`:'')+(S.G.length?`<div class="grid">${S.G.map(g=>{const f=S.I[g.items[0]],n=g.items.length,nm=n>1?`Pile of ${n}: ${head(f)}`:`${head(f)}, ${ONE[f.k]}`;return `<div class="cell" data-cell="${g.id}"><button class="open" data-open="${g.id}" data-drag="${g.id}" aria-label="${esc(nm)}">${heap(of(g.items))}</button><button class="copy ${okd===g.id?'ok':''}" data-copy="${g.id}" aria-label="Copy ${n>1?'this pile':esc(f.t)}"><span>${ic(okd===g.id?'check':'copy')}</span></button></div>`}).join('')}</div>`:'')+`<p class="tip">${S.G.length?'Tap the blank area to add something':'Nothing here yet. Tap anywhere to add something, or drop it in.'}</p>`}
+ $('area').innerHTML=(bad?`<div class="bad" role="alert"><p>${bad}</p>${loaded?'<button data-do="retry">Try again</button>':''}</div>`:'')+(S.G.length?`<div class="grid">${S.G.map(g=>{const f=S.I[g.items[0]],n=g.items.length,nm=n>1?`Pile of ${n}: ${head(f)}`:`${head(f)}, ${ONE[f.k]}`;return `<div class="cell ${n===1&&f.c?'titled':''}" data-cell="${g.id}"><button class="open" data-open="${g.id}" data-drag="${g.id}" aria-label="${esc(nm)}">${heap(of(g.items))}</button><button class="copy ${okd===g.id?'ok':''}" data-copy="${g.id}" aria-label="Copy ${n>1?'this pile':esc(f.t)}"><span>${ic(okd===g.id?'check':'copy')}</span></button>${n===1&&f.c?`<p style="margin-top:calc(8px - ${under(f)}%)">${esc(f.c)}</p>`:''}</div>`}).join('')}</div>`:'')+`<p class="tip">${S.G.length?'Tap the blank area to add something':'Nothing here yet. Tap anywhere to add something, or drop it in.'}</p>`}
 function drawer(){const o=document.querySelector('.shelf'),old=[o?.scrollLeft||0,o?.scrollTop||0];
  $('drawer').innerHTML=`<section class="drawer ${S.shut?'shut':''}" aria-label="Collections"><button class="grab" data-do="shut" aria-expanded="${!S.shut}">${S.shut?'Collections':'<span style="position:absolute;clip-path:inset(50%)">Close the drawer</span>'}</button><div class="shelf"><button class="col" data-do="newcol" data-drop="new"><span class="heap"><span class="blank">${ic('plus')}</span></span><b>New</b><i>collection</i></button>${S.C.map(c=>`<button class="col" data-open="${c.id}" data-drop="${c.id}" data-drag="${c.id}">${c.items.length?heap(of(c.items)):'<span class="heap"><span class="blank"></span></span>'}<b>${esc(c.n)}</b><i>${count(c.items.length)}</i></button>`).join('')}</div></section>`;
  const k=document.querySelector('.shelf');[k.scrollLeft,k.scrollTop]=old}
@@ -326,17 +343,19 @@ function lay(b,pics,el){
  el.innerHTML=`<section class="view flat" aria-label="Drag pictures out"><div class="bar"><button class="rb" data-do="tight" aria-label="Back">${ic('back')}</button><h2>Drag out</h2></div><p class="note">${matchMedia('(pointer:coarse)').matches?`Hold a picture until it lifts${pics.length>1?', then tap others to add them':''}. Keep holding, switch to the other app and drop.`:'Drag a picture into another app.'}</p><div class="loose">${pics.map(j=>`<img data-pic="${j}" alt="${esc(S.I[j].t)}">`).join('')}</div></section>`;
  el.querySelectorAll('.loose img').forEach(async m=>{const j=+m.dataset.pic;try{whole[j]||=URL.createObjectURL(S.I[j].f?await file(j):await png(S.I[j],j));m.src=whole[j]}catch{m.remove()}})}
 /* The viewer. It is drawn again only when what it shows has changed, so zoom, scroll and typing survive other updates. */
+const caption=(x,id)=>`<textarea class="cap" id="cap" data-id="${id}" rows="1" maxlength="500" aria-label="Caption" placeholder="Add a caption" enterkeyhint="done" autocapitalize="sentences">${'\n'+esc(x.c||'')}</textarea>`;
+const grow=()=>{const e=$('cap');if(e){e.style.height='44px';e.style.height=Math.min(92,Math.max(44,e.scrollHeight))+'px'}};
 const wordy=x=>(x.k==='text'||x.k==='link')&&!x.a;
 const head=x=>x.k==='link'?web(x).title:x.k==='text'?(x.t.split('\n').find(l=>l.trim())||'Text').replace(/^[\s#>*+-]+(\[[ x]\]\s*)?|[*`_~]{1,3}/gi,'').slice(0,80):x.t;
 function see(b,el){
  const n=b.items.length,i=Math.max(0,b.items.indexOf(S.front)),id=b.items[i],x=S.I[id],txt=wordy(x);S.front=id;if(!txt)S.edit=false;const web1=x.k==='link'&&!S.edit;
- const say=okd==='this'?'Copied':'Copy',now=[b.id,id,i,n,S.edit,S.edit?'':x.t].join('|');
- if(el.see===now){const k=el.querySelector('[data-copy-this]');if(k)k.textContent=say;return}
+ const say=okd==='this'?'Copied':'Copy',now=[b.id,id,i,n,S.edit,S.edit?'':x.t,x.h].join('|');
+ if(el.see===now){const k=el.querySelector('[data-copy-this]');if(k)k.textContent=say;const c=$('cap');if(c&&c!==document.activeElement&&c.value!==(x.c||'')){c.value=x.c||'';grow()}return}
  const old=el.querySelector('.doc'),top=old&&old.dataset.id==id?old.scrollTop:0;el.see=now;
- el.innerHTML=`<section class="view flat see" data-drop="${b.id}" aria-label="${esc(head(x))}"><div class="bar"><button class="rb" data-do="${S.edit?'done':'unlook'}" aria-label="Back">${ic('back')}</button><h2>${esc(head(x))}</h2>${n>1&&!S.edit?`<i>${i+1} of ${n}</i>`:''}${S.edit?'<button class="done" data-do="done">Done</button>':`<button class="rb" data-do="del" aria-label="Delete">${ic('bin')}</button>`}</div>
+ el.innerHTML=`<section class="view flat see" data-drop="${b.id}" style="${tint(x)}" aria-label="${esc(head(x))}"><div class="bar"><button class="rb" data-do="${S.edit?'done':'unlook'}" aria-label="Back">${ic('back')}</button><h2>${esc(head(x))}</h2>${n>1&&!S.edit?`<i>${i+1} of ${n}</i>`:''}${S.edit?'<button class="done" data-do="done">Done</button>':`<button class="rb" data-do="del" aria-label="Delete">${ic('bin')}</button>`}</div>
  ${txt?S.edit?`<textarea class="doc" id="edit" data-id="${id}" aria-label="Edit text" maxlength="50000" autocapitalize="sentences">${'\n'+esc(x.t)}</textarea>`:`${web1?`<div class="page" data-id="${id}"><div class="card" style="${size(x)}">${site(x)}</div><p>${esc(web(x).u)}</p></div>`:`<div class="doc" data-id="${id}">${md(x.t)}</div>`}`:`<div class="pic" data-id="${id}">${isPic(x,id)?`<img alt="${esc(x.t)}" draggable="false" ${media[id]?`src="${media[id]}"`:''}>`:`<p>${esc(x.t)}<br>There is no preview for this kind of file.</p>`}</div>`}
- ${S.edit?'':`<div class="more">${web1?visit(x,'alt key'):''}<button class="alt ${web1?'':'key'}" data-copy-this="${id}">${say}</button>${txt?'<button class="alt" data-do="edit">Edit</button>':''}${isPic(x,id)?'<button class="alt" data-do="loose">Drag out</button>':''}${!isC(b)&&n===1?'<button class="alt" data-do="move">Move</button>':''}${CANSHARE?'<button class="alt" data-do="send">Share</button>':''}</div>`}</section>`;
- if(CANSHARE)warm([[x,id]]);const d=el.querySelector('.doc');if(d)d.scrollTop=top;zoom=[1,0,0];
+ ${S.edit?'':`<div class="meta">${caption(x,id)}${x.k==='text'&&txt?`<div class="hues" role="radiogroup" aria-label="Card color">${Object.keys(HUE).map(h=>`<button role="radio" data-hue="${h}" aria-checked="${(HUE[x.h]?x.h:'blue')===h}" aria-label="${up(h)}" style="--q:${HUE[h]}"></button>`).join('')}</div>`:''}</div><div class="more">${web1?visit(x,'alt key'):''}<button class="alt ${web1?'':'key'}" data-copy-this="${id}">${say}</button>${txt?'<button class="alt" data-do="edit">Edit</button>':''}${isPic(x,id)?'<button class="alt" data-do="loose">Drag out</button>':''}${!isC(b)&&n===1?'<button class="alt" data-do="move">Move</button>':''}${CANSHARE?'<button class="alt" data-do="send">Share</button>':''}</div>`}</section>`;
+ if(CANSHARE)warm([[x,id]]);const d=el.querySelector('.doc');if(d)d.scrollTop=top;zoom=[1,0,0];grow();
  const m=el.querySelector('.pic img');if(m)(async()=>{try{whole[id]||=URL.createObjectURL(x.f?await file(id):await png(x,id));const full=await load1(whole[id]);if(m.isConnected)m.src=full.src}catch{}})()}
 
 /* Markdown to HTML. Everything is escaped, and data-l is the line in the source that a block came from. */
@@ -371,7 +390,7 @@ function md(src){const L=src.replace(/\t/g,'    ').split('\n');let i=0,out='';
 let before='';
 function edit(ln){const x=S.I[S.front];mark();before=x.t;S.edit=true;app();const e=$('edit'),at=ln==null?x.t.length:x.t.split('\n').slice(0,ln+1).join('\n').length;e.focus({preventScroll:true});e.setSelectionRange(at,at);e.scrollTop=Math.max(0,(e.scrollHeight-innerHeight*.45)*at/Math.max(1,x.t.length)-e.clientHeight/3)}
 function done(){const x=S.I[S.front];S.edit=false;if(!x)return;if(!x.t.trim()){x.t=before||'Text';toast('Empty text not saved');return}
- x.k=kind(x.t);if(x.t!==before)delete x.n;if(before&&x.t!==before)toast(x.k==='link'?'Link updated':'Text updated','Undo','undo')}
+ x.k=kind(x.t);paint(x,box(S.open));if(x.t!==before)delete x.n;if(before&&x.t!==before)toast(x.k==='link'?'Link updated':'Text updated','Undo','undo')}
 
 /* zooming a picture: pinch, double tap, wheel; drag to move around, swipe sideways when it is not zoomed */
 let zoom=[1,0,0],tap=0,pin=null;const pts=new Map;
@@ -390,8 +409,24 @@ function lift2(e,ok){if(!pts.delete(e.pointerId)||!pin)return;if(pts.size){Objec
  if(q.z0===1&&Math.abs(dx)>44&&Math.abs(dx)>Math.abs(dy)*1.3){const b=box(S.open);tap=0;if(b)step(b,dx<0?1:-1);app();return}
  if(Math.hypot(dx,dy)<10){if(e.timeStamp-tap<320){tap=0;zoom[0]>1?put(1,0,0,true):about(2.8,q.x,q.y,true)}else tap=e.timeStamp}}
 document.addEventListener('pointerup',e=>lift2(e,true));document.addEventListener('pointercancel',e=>lift2(e,false));
-document.addEventListener('wheel',e=>{const p=e.target.closest?.('.pic');if(!p)return;e.preventDefault();const r=p.getBoundingClientRect();about(zoom[0]*Math.exp(-e.deltaY*(e.ctrlKey?.01:.002)),e.clientX-r.left,e.clientY-r.top)},{passive:false});
-document.addEventListener('gesturestart',e=>e.preventDefault());
+/* Trackpads and mouse wheels. Two fingers sideways go through the cards: a longer or faster move passes several in a group, one at a time in the viewer.
+   In a picture, pinch or a mouse wheel zooms, and two fingers move a zoomed picture. */
+let wx=0,wt=0,wn=0,base=1;
+const over1=(e,z)=>{const r=pic().getBoundingClientRect();about(z,e.clientX-r.left,e.clientY-r.top)};
+document.addEventListener('wheel',e=>{const v=e.target.closest?.('.view'),b=box(S.open);if(!v||!b||S.move||g?.on)return;
+ const p=e.target.closest('.pic'),u=e.deltaMode===1?30:1,dx=(e.shiftKey&&!e.deltaX?e.deltaY:e.deltaX)*u,dy=(e.shiftKey&&!e.deltaX?0:e.deltaY)*u;
+ if(e.ctrlKey){if(p){e.preventDefault();over1(e,zoom[0]*Math.exp(-dy*.01))}return}
+ if(p&&!dx&&(e.deltaMode===1||Math.abs(dy)>=50&&e.wheelDeltaY%120===0)){e.preventDefault();over1(e,zoom[0]*Math.exp(-dy*.002));return}
+ if(p&&zoom[0]>1){e.preventDefault();put(zoom[0],zoom[1]-dx,zoom[2]-dy);return}
+ if(Math.abs(dx)<=Math.abs(dy)){if(p)e.preventDefault();return}
+ const own=e.target.closest('.strip,pre,.tbl,.shelf');if(S.edit||S.loose||own&&own.scrollWidth>own.clientWidth+2)return;
+ e.preventDefault();if(e.timeStamp-wt>180||wx*dx<0){wx=0;wn=0}wt=e.timeStamp;wx+=dx;const was=S.front||b.items[0],one=v.matches('.see');
+ for(let need;Math.abs(wx)>=(need=wn?130:40)&&!(one&&wn);wn++){step(b,wx>0?1:-1);wx-=Math.sign(wx)*need}
+ if((S.front||b.items[0])!==was){document.activeElement?.blur?.();over();fade();const k=document.querySelector('.strip [aria-current=true]'),t=k?.parentNode;if(t&&t.scrollWidth>t.clientWidth+2){const q=k.getBoundingClientRect(),w=t.getBoundingClientRect();t.scrollLeft+=q.left+q.width/2-w.left-w.width/2}}
+},{passive:false});
+/* Safari reports a trackpad pinch this way; fingers on the screen are handled above */
+document.addEventListener('gesturestart',e=>{e.preventDefault();base=zoom[0]});
+document.addEventListener('gesturechange',e=>{e.preventDefault();if(pic()&&!pts.size&&e.target.closest?.('.pic'))over1(e,base*e.scale)});
 
 /* the fan follows the thumbnails: earlier cards lie on the left, later ones on the right, nearest on top */
 const SPOT={0:[0,0,-1.5],1:[.3,.01,8],[-1]:[-.3,.02,-9],2:[.42,.05,14],[-2]:[-.42,.06,-15]};
@@ -403,11 +438,11 @@ function over(){const b=box(S.open),el=$('over');el.see&&=el.firstChild?.matches
  const n=b.items.length,i=Math.max(0,b.items.indexOf(S.front)),x=S.I[b.items[i]],c=isC(b),show=[0,1,-1,2,-2].filter(o=>i+o>=0&&i+o<n).map(o=>[b.items[i+o],o]);
  el.innerHTML=`<section class="view" data-drop="${b.id}" aria-label="${c?esc(b.n):'Pile'}"><div class="bar"><button class="rb" data-do="close" aria-label="Back">${ic('back')}</button>${c?`<input id="name" aria-label="Collection name" maxlength="40" value="${esc(b.n)}">`:`<h2>${n>1?'Pile':ONE[x.k]}</h2>`}${n?`<button class="rb" data-do="del" aria-label="Delete ${esc(x.t)}">${ic('bin')}</button>`:''}</div>
  <div class="heap fan">${show.map(([id,o],k)=>{const y=S.I[id],[p,q,t]=n>1?SPOT[o]:[0,0,0];return `<div class="slot ${n>1?'':'solo'}" data-k="${id}" style="${size(y)};z-index:${9-k};transform:translate(calc(var(--s)*${p}),calc(var(--s)*${q})) rotate(${t}deg)"><button class="card" data-front="${id}" data-one="${id}" aria-label="${k?'Bring to the front: ':'Open '}${esc(y.t.slice(0,80))}">${art(y,id,!k)}</button>${!k&&(c||n>1)?`<button class="rb" data-out="${id}" aria-label="Take out ${esc(y.t)}">${ic('close')}</button>`:''}${!k&&n>1?`<button class="rb one" data-copy-one="${id}" aria-label="Copy only ${esc(y.t)}">${ic(okd==='one'?'check':'copy')}</button>`:''}${k?'':visit(y,'visit')}</div>`}).reverse().join('')||'<p class="nil">Empty. Drag something from the blank area onto this collection.</p>'}</div>
- ${n?`<div class="who"><button class="rb" data-step="-1" aria-label="Previous" ${n>1?'':'hidden'} ${i?'':'disabled'}>${ic('back')}</button><div>${x.k==='text'?'':`<b>${esc(head(x))}</b>`}<i>${x.k==='link'?esc(web(x).host):`${ONE[x.k]} from ${esc(x.s)}`}</i></div><button class="rb" data-step="1" aria-label="Next" ${n>1?'':'hidden'} ${i<n-1?'':'disabled'}>${ic('next')}</button></div>`:''}
- ${n>1?`<div class="strip">${b.items.map(id=>`<button data-front="${id}" data-one="${id}" data-sort="${id}" aria-current="${id===b.items[i]}" aria-label="${esc(S.I[id].t)}"><span class="th">${art(S.I[id],id)}</span></button>`).join('')}</div><p class="note">Hold and drag to sort. The button on the card copies one by one.</p>`:''}
+ ${n?`<div class="who"><button class="rb" data-step="-1" aria-label="Previous" ${n>1?'':'hidden'} ${i?'':'disabled'}>${ic('back')}</button><div>${x.k==='text'?'':`<b>${esc(head(x))}</b>`}${caption(x,b.items[i])}</div><button class="rb" data-step="1" aria-label="Next" ${n>1?'':'hidden'} ${i<n-1?'':'disabled'}>${ic('next')}</button></div>`:''}
+ ${n>1?`<div class="strip">${b.items.map(id=>`<button data-front="${id}" data-one="${id}" data-sort="${id}" aria-current="${id===b.items[i]}" aria-label="${esc(S.I[id].t)}"><span class="th" style="${tint(S.I[id])}">${art(S.I[id],id)}</span></button>`).join('')}</div><p class="note">Hold and drag to sort. The button on the card copies one by one.</p>`:''}
  ${n?`<button class="fire" data-copy="${b.id}"><span>${ic(okd===b.id?'check':'copy')}</span>${okd===b.id?'Copied':n>1?`Copy all ${n}`:'Copy'}</button>${CANSHARE?'<button class="alt" data-do="send">Share original files</button>':''}`:'<button class="alt" data-do="delcol">Delete collection</button>'}
  ${pics.length||!c?`<div class="more">${pics.length&&n>1?`<button class="alt" data-sheet="1" aria-label="Copy all as one picture">${okd==='sheet'?'Copied':'As one picture'}</button>`:''}${pics.length?`<button class="alt" data-do="loose" aria-label="Drag pictures out to another app">Drag out</button>`:''}${c?'':'<button class="alt" data-do="move" aria-label="Move to a collection">Move</button>'}</div>`:''}</section>`;
- if(CANSHARE)warm(of(b.items));const st=el.querySelector('.strip');if(st){st.scrollLeft=sx;st.scrollTop=sy}if(same)el.firstChild.scrollTop=vy;
+ if(CANSHARE)warm(of(b.items));const st=el.querySelector('.strip');if(st){st.scrollLeft=sx;st.scrollTop=sy}if(same)el.firstChild.scrollTop=vy;grow();
  if(same&&!matchMedia('(prefers-reduced-motion:reduce)').matches)el.querySelectorAll('.slot').forEach(k=>{const w=was[k.dataset.k],t=k.style.transform;if(w!==t)k.animate(w?[{transform:w},{transform:t}]:[{opacity:0},{opacity:1}],{duration:240,easing:'cubic-bezier(.2,.8,.3,1)'})})}
 function pop(){
  $('pop').innerHTML=S.add?`<div class="veil up" data-do="noadd"><div class="sheet" role="dialog" aria-label="Quick add"><div class="bar"><h2>Quick add</h2><button class="rb" data-do="noadd" aria-label="Close">${ic('close')}</button></div><textarea id="draft" rows="3" aria-label="Text, link or picture" placeholder="Type or paste text, a link or a picture">${esc(S.draft)}</textarea><div class="two"><button class="go q" data-do="files">Choose files</button><button class="go" data-do="put">Add</button></div></div></div>`
@@ -438,7 +473,7 @@ const said=(h,n,moved)=>{const b=box(h.to);return isC(b)?`${count(n)} ${moved?'m
 const words=(s,html)=>{s=s.trim();if(!s)return[];const x={t:s.slice(0,50000),k:kind(s),s:'you'};
  /* a link dragged or copied from a browser often brings the page's title with it */
  if(html&&x.k==='link'&&!parse(s).n){const a=new DOMParser().parseFromString(html,'text/html').querySelectorAll('a[href]'),n=a.length===1?a[0].textContent.trim().replace(/\s+/g,' '):'';if(n&&!parse(n))x.n=n.slice(0,200)}
- return[make(x)]};
+ return[make(paint(x,box(S.open)||S.G[0]))]};
 /* Large photos: the screen shows a small preview, and full-size files are opened one at a time and let go again. */
 let line=Promise.resolve();
 const free=m=>{const u=m.src;m.src='';if(u.startsWith('blob:'))URL.revokeObjectURL(u)};
@@ -464,8 +499,9 @@ const full=e=>/quota/i.test(e?.name+e?.message);
 async function run(names,mode,fn,more=true){
  try{const d=await open();return await new Promise((ok,no)=>{const t=d.transaction(names,mode);let q;t.oncomplete=()=>ok(q?.result);t.onabort=()=>no(t.error||new Error('storage'));q=fn(t)})}
  catch(e){if(!more||full(e))throw e;db=null;return run(names,mode,fn,false)}}
-/* items saved before link cards existed */
-function sort(){for(const x of Object.values(S.I)){if(x.a==='coast'&&!parse(x.t))Object.assign(x,{t:'https://en.wikipedia.org/wiki/Lighthouse',a:'',k:'link'});else if((x.k==='text'||x.k==='link')&&!x.f&&!x.a)x.k=kind(x.t)}}
+/* items saved before link cards or colors existed */
+function sort(){for(const x of Object.values(S.I)){if(x.a==='coast'&&!parse(x.t))Object.assign(x,{t:'https://en.wikipedia.org/wiki/Lighthouse',a:'',k:'link'});else if((x.k==='text'||x.k==='link')&&!x.f&&!x.a)x.k=kind(x.t)}
+ for(const b of[...S.G,...S.C])for(const i of b.items)if(S.I[i])paint(S.I[i],b)}
 const used=b=>new Set([...b.G,...b.C].flatMap(x=>x.items));
 function snap(){const cut=l=>l.map(b=>({...b,items:b.items.filter(i=>!wait.has(i)&&!unsaved.has(i))})),G=cut(S.G).filter(g=>g.items.length),C=cut(S.C),I={};for(const i of used({G,C}))I[i]=S.I[i];return{v:2,I,G,C,shut:S.shut}}
 function save(){if(!loaded)return;due=true;busy||=(async()=>{await null;while(due){due=false;const s=snap(),j=JSON.stringify(s);if(j===last)continue;
@@ -474,11 +510,11 @@ function save(){if(!loaded)return;due=true;busy||=(async()=>{await null;while(du
    if(clash)await other();else{stamp=now;last=j;seen=used(s);if(fail){fail='';area()}}}
   catch(e){fail=full(e)?'full':'error';area()}}busy=null})()}
 /* the same page is open twice and the other one saved first: take its state and add what is new here */
-async function other(){const mine=S.I,fresh=[...used(S)].filter(i=>!seen.has(i));const ed=S.edit&&[S.front,S.I[S.front]];await read();if(ed&&S.I[ed[0]])S.I[ed[0]]=ed[1];for(const i of fresh)if(!used(S).has(i)){S.I[i]=mine[i];pile([i],0)}app()}
+async function other(){const mine=S.I,fresh=[...used(S)].filter(i=>!seen.has(i));const at=S.edit?S.front:document.activeElement?.id==='cap'&&+document.activeElement.dataset.id,ed=at&&[at,S.I[at]];await read();if(ed&&S.I[ed[0]])S.I[ed[0]]=ed[1];for(const i of fresh)if(!used(S).has(i)){S.I[i]=mine[i];pile([i],0)}app()}
 async function read(){let a,k,p;
  await run(['state','prev'],'readonly',t=>{a=t.objectStore('state').get('now');const o=t.objectStore('prev');k=o.getAllKeys();p=o.getAll()});
  const s=a.result;if(!s){stamp='';return false}
- stamp=s.stamp;Object.assign(S,{I:s.I,G:s.G,C:s.C,shut:s.shut});sort();last=JSON.stringify(snap());seen=used(S);undo=null;
+ stamp=s.stamp;Object.assign(S,{I:s.I,G:s.G,C:s.C,shut:s.shut});last=JSON.stringify(snap());sort();seen=used(S);undo=null;
  k.result.forEach((i,n)=>{if(S.I[i]&&!media[i])media[i]=URL.createObjectURL(new Blob([p.result[n].d],{type:p.result[n].type}))});
  for(const i of seen)if(/^image/.test(S.I[i]?.f)&&!media[i])line=line.then(async()=>preview(await file(i),i)).catch(()=>{});
  return true}
@@ -512,6 +548,9 @@ async function draw(x,i,cap=1e9){
  const k=Math.min(1,Math.sqrt(16e6/(w*h)),cap/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.floor(w*k);c.height=Math.floor(h*k);c.getContext('2d').drawImage(m,0,0,c.width,c.height);if(mine)free(m);
  return new Promise((ok,no)=>c.toBlob(b=>{c.width=c.height=0;b?ok(b):no(new Error('png'))},'image/png'))}
 const lines=l=>l.map(([x])=>x.k==='text'||x.k==='link'?x.t:`${ONE[x.k]}: ${x.t}`).join('\n\n');
+/* Captions go along when several items are copied together, never when one is copied on its own. Pictures are named by their order. */
+const notes=l=>{const p=l.filter(([x,i])=>isPic(x,i)),own=l.filter(([x,i])=>!isPic(x,i)),cap=x=>x.c?.trim();
+ return[p.map(([x],k)=>cap(x)?`Picture ${k+1}: ${cap(x)}`:'').filter(Boolean).join('\n'),...own.map(e=>cap(e[0])?`${cap(e[0])}\n${lines([e])}`:lines([e]))].filter(Boolean).join('\n\n')};
 /* For apps that paste only one picture: a pile as one sheet, numbered pictures in rows, texts below. */
 async function sheet(l){
  const W=2000,G=28,CAP=56,ink='#1d1218',face='"Instrument Sans",system-ui,sans-serif',num=new Map(l.map((e,k)=>[e,k+1]));
@@ -520,26 +559,27 @@ async function sheet(l){
   const out=rows.filter(Boolean).map(row=>({row,h:Math.min(1900,(W-G*(row.length+1))/row.reduce((t,p)=>t+p.a,0))}));return{out,h:out.reduce((t,o)=>t+o.h+CAP+G,G)}};
  const best=pics.map((_,k)=>cut(k+1)).sort((a,b)=>Math.abs(Math.log(a.h/W))-Math.abs(Math.log(b.h/W)))[0];
  const c=document.createElement('canvas'),d=c.getContext('2d'),wrap=[];d.font=`500 40px ${face}`;
- for(const e of l.filter(([x,i])=>!isPic(x,i)))for(const[k,para]of`${num.get(e)}. ${e[0].t}`.split('\n').entries()){let line='';
+ /* a caption too long to stand under its picture is written out below */
+ for(const e of l.filter(([x,i])=>!isPic(x,i)||x.c?.trim().length>30))for(const[k,para]of`${num.get(e)}. ${[e[0].c?.trim(),isPic(...e)?'':e[0].t].filter(Boolean).join('\n')}`.split('\n').entries()){let line='';
   for(let w of para.split(' ')){while(d.measureText(w).width>W-G*2){let n=w.length;while(d.measureText(w.slice(0,n)).width>W-G*2)n--;if(line)wrap.push(line);line='';wrap.push(w.slice(0,n));w=w.slice(n)}if(line&&d.measureText(line+' '+w).width>W-G*2){wrap.push(line);line=w}else line+=(line?' ':'')+w}wrap.push(line)}
  const H=best.h+(wrap.length?wrap.length*54+G:0),z=Math.min(1,8000/H);c.width=W*z;c.height=Math.ceil(H*z);d.scale(z,z);d.fillStyle='#fff';d.fillRect(0,0,W,H);
  let y=G;for(const{row,h}of best.out){const full=row.reduce((t,p)=>t+p.a*h,0)+G*(row.length-1);let x=(W-full)/2;
-  for(const p of row){const w=p.a*h,[it,i]=p.e,m=await load1(URL.createObjectURL(it.f?await file(i):await png(it,i)));d.drawImage(m,x,y,w,h);free(m);d.strokeStyle='#dfd4da';d.lineWidth=2;d.strokeRect(x,y,w,h);d.fillStyle=ink;d.font=`600 32px ${face}`;let t=`${num.get(p.e)}. ${p.e[0].t}`;if(d.measureText(t).width>w){while(t.length>3&&d.measureText(t+'…').width>w)t=t.slice(0,-1);t+='…'}d.fillText(t,x,y+h+42);x+=w+G}y+=h+CAP+G}
+  for(const p of row){const w=p.a*h,[it,i]=p.e,m=await load1(URL.createObjectURL(it.f?await file(i):await png(it,i)));d.drawImage(m,x,y,w,h);free(m);d.strokeStyle='#dfd4da';d.lineWidth=2;d.strokeRect(x,y,w,h);d.fillStyle=ink;d.font=`600 32px ${face}`;let t=`${num.get(p.e)}. ${p.e[0].c?.trim().replace(/\s+/g,' ')||p.e[0].t}`;if(d.measureText(t).width>w){while(t.length>3&&d.measureText(t+'…').width>w)t=t.slice(0,-1);t+='…'}d.fillText(t,x,y+h+42);x+=w+G}y+=h+CAP+G}
  d.fillStyle=ink;d.font=`500 40px ${face}`;wrap.forEach((t,k)=>d.fillText(t,G,y+40+k*54));
  return new Promise((ok,no)=>c.toBlob(b=>{c.width=c.height=0;b?ok(b):no(new Error('sheet'))},'image/png'))}
 /* The main copy, confirmed on iPhone: every picture is its own clipboard item, then all texts together as one last item.
    Do not check the browser's name here. Apps' web views do not call themselves Safari, but they accept this. */
 let turn=0,many=true;
 function apart(l){
- const pics=l.filter(([x,i])=>isPic(x,i)),rest=l.filter(([x,i])=>!isPic(x,i));let after=line;
+ const pics=l.filter(([x,i])=>isPic(x,i));let after=line;
  const items=pics.map(([x,i])=>{const p=after.then(()=>png(x,i,2000));after=p.catch(()=>{});return new ClipboardItem({'image/png':p})});
- if(rest.length)items.push(new ClipboardItem({'text/plain':new Blob([lines(rest)],{type:'text/plain'})}));
+ const t=notes(l);if(t)items.push(new ClipboardItem({'text/plain':new Blob([t],{type:'text/plain'})}));
  return navigator.clipboard.write(items)}
 const single=l=>navigator.clipboard.write([new ClipboardItem({'image/png':sheet(l)})]);
 function copy(l,key){
  const n=++turn,some=l.some(([x,i])=>isPic(x,i));let job,msg=`${count(l.length)} copied`;
  try{
-  if(!some){job=navigator.clipboard.writeText(lines(l));if(l.length===1)msg=l[0][0].k==='link'?'Link copied':'Text copied'}
+  if(!some){job=navigator.clipboard.writeText(l.length>1?notes(l):lines(l));if(l.length===1)msg=l[0][0].k==='link'?'Link copied':'Text copied'}
   else if(l.length===1){job=navigator.clipboard.write([new ClipboardItem({'image/png':png(...l[0])})]);msg='Picture copied'}
   else if(key==='sheet'){job=single(l);msg+=' as one picture'}
   else{const less=()=>single(l).then(()=>{many=false;msg='Copied as one picture. This browser takes one at a time.'});job=many?apart(l).catch(less):less()}
@@ -547,13 +587,13 @@ function copy(l,key){
  const slow=setTimeout(()=>{if(n===turn)toast('Copying')},250);
  job.finally(()=>clearTimeout(slow)).then(()=>{if(n!==turn)return;okd=key;const b=key==='one'&&box(S.open),k=b?b.items.indexOf(l[0][1]):-1,next=b?b.items[k+1]:0;if(b)msg=`Copied ${k+1} of ${b.items.length}`;toast(next?`${msg}. Next: ${head(S.I[next]).slice(0,24)}`:msg);if(next)setTimeout(()=>{if(n===turn&&S.open===b.id){okd='';S.front=next;over();fade()}},800)},()=>{if(n===turn)toast('This browser did not allow copying the picture here')}).then(()=>{mind();setTimeout(()=>{okd='';mind()},1600)})}
 const ready=async()=>{for(const g of S.G)for(const i of g.items)if(S.I[i]&&isPic(S.I[i],i)&&!S.I[i].f)try{await png(S.I[i],i)}catch{}};
-const mind=()=>{if(g){setTimeout(mind,400);return}const y=$('area').scrollTop;area();if(S.open&&!S.loose&&document.activeElement?.id!=='name')over();fade();$('area').scrollTop=y};
+const mind=()=>{if(g){setTimeout(mind,400);return}const y=$('area').scrollTop;area();if(S.open&&!S.loose&&!/^(name|cap)$/.test(document.activeElement?.id))over();fade();$('area').scrollTop=y};
 
 /* Inside another page, as on claude.ai, browsers refuse the share sheet. Opened at its own address, this works. */
 const CANSHARE=window.top===window&&!!navigator.canShare;
 const kept={};
 function warm(l){for(const[x,i]of l)if(x.f){if(!orig[i]&&!kept[i])file(i).then(b=>kept[i]=b,()=>{})}else if(isPic(x,i)&&!kept[i])png(x,i).then(b=>kept[i]=new File([b],x.t.replace(/[^\w ,-]/g,'')+'.png',{type:'image/png'}),()=>{})}
-function send(l){const fs=l.map(([x,i])=>orig[i]||kept[i]).filter(Boolean),t=lines(l.filter(([x,i])=>x.k==='text'||x.k==='link')),d={};if(fs.length)d.files=fs;if(t)d.text=t;
+function send(l){const fs=l.map(([x,i])=>orig[i]||kept[i]).filter(Boolean),t=l.length>1?notes(l.filter(([x,i])=>!x.f||isPic(x,i)||x.c)):lines(l.filter(([x])=>x.k==='text'||x.k==='link')),d={};if(fs.length)d.files=fs;if(t)d.text=t;
  if(!navigator.canShare(d)){toast('This device cannot share these files');return}
  navigator.share(d).catch(e=>{if(e.name!=='AbortError')toast('Sharing did not work')})}
 
@@ -566,7 +606,7 @@ $('dlg').addEventListener('close',()=>{const c=box(naming),n=$('cname').value.tr
 
 let quiet=0;
 document.addEventListener('click',e=>{if(Date.now()<quiet){e.preventDefault();e.stopPropagation();return}
- const el=e.target.closest('[data-do],[data-open],[data-copy],[data-sheet],[data-copy-one],[data-copy-this],[data-task],[data-front],[data-out],[data-step],[data-to]');
+ const el=e.target.closest('[data-do],[data-open],[data-copy],[data-sheet],[data-copy-one],[data-copy-this],[data-task],[data-hue],[data-front],[data-out],[data-step],[data-to]');
  if(!el){const t=e.target.closest('div.doc');if(t){if(!e.target.closest('a')&&getSelection().isCollapsed)edit(+(e.target.closest('[data-l]')?.dataset.l??NaN)||(e.target.closest('[data-l]')?0:null));return}if(e.target.closest('#area')&&!e.target.closest('[data-cell],.bad')){S.add=true;pop();$('draft').focus()}return}
  const d=el.dataset,y=$('area').scrollTop,b=box(S.open);
  if(el.classList.contains('veil')&&e.target!==el)return;
@@ -576,15 +616,16 @@ document.addEventListener('click',e=>{if(Date.now()<quiet){e.preventDefault();e.
  else if(d.copyOne)copy(of([+d.copyOne]),'one');
  else if(d.copyThis)copy(of([+d.copyThis]),'this');
  else if(d.task){const x=S.I[S.front],l=x.t.split('\n');l[d.task]=l[d.task].replace(/\[([ xX])\]/,(_,c)=>c===' '?'[x]':'[ ]');mark();x.t=l.join('\n')}
+ else if(d.hue)S.I[S.front].h=d.hue;
  else if(d.open){S.open=d.open;S.front=0;S.loose=S.look=S.edit=false}
  else if(d.front){if(el.closest('.slot')&&+d.front===(S.front||b.items[0]))S.look=true;S.front=+d.front}
  else if(d.step)step(b,+d.step);
  else if(d.out){const id=+d.out,i=b.items.indexOf(id);mark();S.front=b.items[i+1]||b.items[i-1]||0;const at=isC(b)?0:S.G.indexOf(b)+1;pull([id]);pile([id],at);toast('Back on the blank area','Undo','undo')}
  else if(d.to){mark();const ids=[...b.items];S.move=false;S.open='';place(ids,{to:d.to});if(d.to!=='new')toast(said({to:d.to},ids.length,true),'Undo','undo')}
  app();$('area').scrollTop=y});
-document.addEventListener('input',e=>{const b=box(S.open);if(e.target.id==='name'&&isC(b)){b.n=e.target.value||'Untitled';drawer();save()}if(e.target.id==='draft')S.draft=e.target.value;if(e.target.id==='edit'){S.I[S.front].t=e.target.value;save()}});
+document.addEventListener('input',e=>{const b=box(S.open);if(e.target.id==='name'&&isC(b)){b.n=e.target.value||'Untitled';drawer();save()}if(e.target.id==='draft')S.draft=e.target.value;if(e.target.id==='cap'){const x=S.I[+e.target.dataset.id];if(x){if(e.target.value.trim())x.c=e.target.value;else delete x.c;grow();save()}}if(e.target.id==='edit'){S.I[S.front].t=e.target.value;save()}});
 $('file').addEventListener('change',e=>{const f=[...e.target.files];e.target.value='';if(f.length)bring(()=>files(f))});
-document.addEventListener('keydown',e=>{if($('dlg').open)return;if(e.key==='Escape'){if(S.add)DO.noadd();else if(S.move)S.move=false;else if(S.loose)S.loose=false;else if(S.edit)done();else if(S.open)DO.unlook();else return;app()}
+document.addEventListener('keydown',e=>{if($('dlg').open)return;if(e.target.id==='cap'){if(e.key==='Escape'||e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();e.target.blur()}return}if(e.key==='Escape'){if(S.add)DO.noadd();else if(S.move)S.move=false;else if(S.loose)S.loose=false;else if(S.edit)done();else if(S.open)DO.unlook();else return;app()}
  else if(/^Arrow(Left|Right)$/.test(e.key)&&S.open&&!S.edit&&!S.loose&&!S.move&&!/INPUT|TEXTAREA/.test(e.target.tagName)){step(box(S.open),e.key==='ArrowRight'?1:-1);app()}
  else if(/^[-+=0]$/.test(e.key)&&pic()&&!e.metaKey&&!e.ctrlKey){const p=pic();e.key==='0'?put(1,0,0,true):about(zoom[0]*(e.key==='-'?.67:1.5),p.clientWidth/2,p.clientHeight/2,true)}
  else if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)&&S.add)DO.put()});
